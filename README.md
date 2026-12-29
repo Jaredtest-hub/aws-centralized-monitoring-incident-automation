@@ -34,7 +34,7 @@ flowchart TD
 
     A -->|Recovery telemetry| C
     D -->|Healthy metric detected| F
-
+```
 ## AWS Services Used
 
 | AWS Service | Purpose |
@@ -97,7 +97,7 @@ The remediation commands are:
 ```bash
 systemctl restart nginx
 systemctl is-active nginx
-
+```
 ### Email Notifications
 
 Amazon SNS delivers notifications when alarms enter ALARM and return to OK.
@@ -148,8 +148,6 @@ aws-centralized-monitoring-incident-automation/
 |-- architecture/
 |   |-- architecture.md
 |
-|-- cleanup/
-|   |-- (cleanup scripts and verification)
 |
 |-- evidence/                 # Local-only raw AWS evidence
 |   |-- cloudwatch-alarms.json
@@ -163,7 +161,6 @@ aws-centralized-monitoring-incident-automation/
 |   |-- sns-subscription.json
 |   |-- ssm-command-history.json
 |
-|-- iam/
 |
 |-- lambda/
 |   |-- handler.py
@@ -177,6 +174,7 @@ aws-centralized-monitoring-incident-automation/
 |
 |-- README.md
 
+```
 ## Documentation
 
 | Document | Description |
@@ -202,7 +200,7 @@ Project resources are intended to be cleaned up after validation and documentati
 
 ## Cleanup
 
-Cleanup procedures will be provided under the `cleanup/` directory.
+Project-specific AWS cleanup is performed through a controlled process after publication. No cleanup scripts are included in this repository.
 
 Only resources created specifically for this project should be removed.
 
