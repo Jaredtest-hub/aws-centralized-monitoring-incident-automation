@@ -1,0 +1,6 @@
+{
+    "commands":  [
+                     "systemctl stop nginx",
+                     "systemctl is-active nginx || true"
+                 ]
+}

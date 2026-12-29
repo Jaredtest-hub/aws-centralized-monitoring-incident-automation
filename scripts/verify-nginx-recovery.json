@@ -1,0 +1,6 @@
+{
+    "commands":  [
+                     "systemctl is-active nginx",
+                     "curl -s -o /dev/null -w \u0027HTTP_STATUS=%{http_code}\\n\u0027 http://localhost/"
+                 ]
+}

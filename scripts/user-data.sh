@@ -1,0 +1,43 @@
+#!/bin/bash
+set -euxo pipefail
+
+# Install Nginx and curl
+dnf install -y nginx
+
+# Download the official AWS CloudWatch Agent RPM
+curl -fSL \
+  https://amazoncloudwatch-agent.s3.amazonaws.com/amazon_linux/amd64/latest/amazon-cloudwatch-agent.rpm \
+  -o /tmp/amazon-cloudwatch-agent.rpm
+
+# Install CloudWatch Agent
+rpm -U /tmp/amazon-cloudwatch-agent.rpm
+
+# Configure Nginx test workload
+cat > /usr/share/nginx/html/index.html <<'HTML'
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AWS Monitoring Lab</title>
+</head>
+<body>
+    <h1>AWS Centralized Monitoring Project</h1>
+    <p>Nginx test workload is running successfully.</p>
+    <p>Project: jared-monitoring-2026</p>
+</body>
+</html>
+HTML
+
+systemctl enable nginx
+systemctl start nginx
+
+# Install CloudWatch Agent configuration
+echo 'ewogICJhZ2VudCI6IHsKICAgICJtZXRyaWNzX2NvbGxlY3Rpb25faW50ZXJ2YWwiOiA2MCwKICAgICJsb2dmaWxlIjogIi9vcHQvYXdzL2FtYXpvbi1jbG91ZHdhdGNoLWFnZW50L2xvZ3MvYW1hem9uLWNsb3Vkd2F0Y2gtYWdlbnQubG9nIgogIH0sCiAgIm1ldHJpY3MiOiB7CiAgICAibmFtZXNwYWNlIjogIkphcmVkL01vbml0b3JpbmciLAogICAgImFwcGVuZF9kaW1lbnNpb25zIjogewogICAgICAiSW5zdGFuY2VJZCI6ICIke2F3czpJbnN0YW5jZUlkfSIKICAgIH0sCiAgICAibWV0cmljc19jb2xsZWN0ZWQiOiB7CiAgICAgICJtZW0iOiB7CiAgICAgICAgIm1lYXN1cmVtZW50IjogWwogICAgICAgICAgIm1lbV91c2VkX3BlcmNlbnQiCiAgICAgICAgXSwKICAgICAgICAibWV0cmljc19jb2xsZWN0aW9uX2ludGVydmFsIjogNjAKICAgICAgfSwKICAgICAgImRpc2siOiB7CiAgICAgICAgIm1lYXN1cmVtZW50IjogWwogICAgICAgICAgInVzZWRfcGVyY2VudCIKICAgICAgICBdLAogICAgICAgICJtZXRyaWNzX2NvbGxlY3Rpb25faW50ZXJ2YWwiOiA2MCwKICAgICAgICAicmVzb3VyY2VzIjogWwogICAgICAgICAgIi8iCiAgICAgICAgXQogICAgICB9LAogICAgICAicHJvY3N0YXQiOiBbCiAgICAgICAgewogICAgICAgICAgInBhdHRlcm4iOiAibmdpbngiLAogICAgICAgICAgIm1lYXN1cmVtZW50IjogWwogICAgICAgICAgICAicGlkX2NvdW50IiwKICAgICAgICAgICAgImNwdV91c2FnZSIsCiAgICAgICAgICAgICJtZW1vcnlfcnNzIgogICAgICAgICAgXSwKICAgICAgICAgICJtZXRyaWNzX2NvbGxlY3Rpb25faW50ZXJ2YWwiOiA2MAogICAgICAgIH0KICAgICAgXQogICAgfQogIH0sCiAgImxvZ3MiOiB7CiAgICAibG9nc19jb2xsZWN0ZWQiOiB7CiAgICAgICJmaWxlcyI6IHsKICAgICAgICAiY29sbGVjdF9saXN0IjogWwogICAgICAgICAgewogICAgICAgICAgICAiZmlsZV9wYXRoIjogIi92YXIvbG9nL25naW54L2FjY2Vzcy5sb2ciLAogICAgICAgICAgICAibG9nX2dyb3VwX25hbWUiOiAiL2F3cy9lYzIvamFyZWQtbW9uaXRvcmluZy0yMDI2L25naW54LWFjY2VzcyIsCiAgICAgICAgICAgICJsb2dfc3RyZWFtX25hbWUiOiAie2luc3RhbmNlX2lkfSIsCiAgICAgICAgICAgICJyZXRlbnRpb25faW5fZGF5cyI6IDcKICAgICAgICAgIH0sCiAgICAgICAgICB7CiAgICAgICAgICAgICJmaWxlX3BhdGgiOiAiL3Zhci9sb2cvbmdpbngvZXJyb3IubG9nIiwKICAgICAgICAgICAgImxvZ19ncm91cF9uYW1lIjogIi9hd3MvZWMyL2phcmVkLW1vbml0b3JpbmctMjAyNi9uZ2lueC1lcnJvciIsCiAgICAgICAgICAgICJsb2dfc3RyZWFtX25hbWUiOiAie2luc3RhbmNlX2lkfSIsCiAgICAgICAgICAgICJyZXRlbnRpb25faW5fZGF5cyI6IDcKICAgICAgICAgIH0KICAgICAgICBdCiAgICAgIH0KICAgIH0KICB9Cn0NCg==' | base64 -d > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+
+# Start CloudWatch Agent
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl \
+    -a fetch-config \
+    -m ec2 \
+    -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json \
+    -s
+
+echo "JARED MONITORING INSTANCE INITIALIZATION COMPLETE"

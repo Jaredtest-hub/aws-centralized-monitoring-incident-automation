@@ -1,0 +1,71 @@
+# Local AWS identifiers and configuration
+ec2-instance-id.txt
+sns-topic-arn.txt
+lambda-role-arn.txt
+lambda-function-name.txt
+aws-config
+credentials
+
+# Generated Lambda packages
+lambda/function.zip
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+crash.log
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
+*.log
+# Private AWS resource identifiers
+ec2-instance-id.txt
+eventbridge-rule-arn.txt
+lambda-role-arn.txt
+lambda-function-name.txt
+sns-topic-arn.txt
+scripts/incident-stop-command-id.txt
+
+# Raw AWS discovery and operational outputs
+ebs-mapping.json
+ec2-tags.json
+ssm-*.json
+launch-ec2.py
+
+# Original evidence - never publish raw evidence
+/evidence/
+
+# Local generated artifacts
+lambda/function.zip
+
+# Account-specific IAM and EventBridge configuration
+iam/lambda-ssm-policy.json
+lambda/eventbridge-target.json
